@@ -78,7 +78,7 @@ CARDS = [
      f"{n('e1_mid_sep_naive')}"),
     ("2", "Crosses whose parents were never grown", fs.BLUE,
      f"Parents never grown ({n('e3_untested_levels')}); training size (4), model (3), "
-     "class of cross (3), supply (2)",
+     "class of cross (3), supply (2), founders (2)",
      f"{n('e3_reps')} replicates, MCSE {n('e3_mcse')}",
      f"The second missing parent is what the trial resolves: T2 \u2212 T1 "
      f"{mean('e3_d25_low_a_T2_T1')}, T1 \u2212 T0 {mean('e3_d25_low_a_T1_T0')}"),
