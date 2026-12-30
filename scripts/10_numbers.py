@@ -122,6 +122,28 @@ for sc, tag in ((0.05, "quiet"), (0.15, "rough")):
             f3(n["acc_index_with_late_image"]))
         put(f"e1_{tag}_noisy_f{fl}_gain", n["gain_over_late_image"],
             f3(n["gain_over_late_image"]))
+# The two grids of Experiment 1 are read from the stage that runs it, so the methods cannot drift
+# from the code; `mid` is the cell the results quote.
+E1SRC = (SCR / "01_indirect.py").read_text(encoding="utf-8")
+
+
+def grid(name: str) -> tuple[float, ...]:
+    m = re.search(rf"^{name} = \(([^)]*)\)", E1SRC, re.M)
+    if not m:
+        raise SystemExit(f"{name} is not in 01_indirect.py")
+    return tuple(float(x) for x in m.group(1).split(",") if x.strip())
+
+
+def grid_text(g: tuple[float, ...]) -> str:
+    s = [f"{x:g}" for x in g]
+    return ", ".join(s[:-1]) + " and " + s[-1]
+
+
+_rg, _re = grid("RG_GRID"), grid("RE_GRID")
+put("e1_rg_levels", len(_rg), grid_text(_rg))
+put("e1_re_levels", len(_re), grid_text(_re))
+put("e1_rg_mid", _rg[2], f"{_rg[2]:g}")
+put("e1_re_mid", _re[-1], f"{_re[-1]:g}")
 put("e1_sigma_c_quiet", 0.05, "0.05")
 put("e1_sigma_c_rough", 0.15, "0.15")
 put("e1_sigma_obs_low", 0.01, "0.01")
@@ -422,12 +444,17 @@ if rel.exists():
         put(f"e3_me_pool_{tag}", r["me_pool"], f"{r['me_pool']:.1f}")
     put("e3_rel_reps", E15["founder_sources"][0]["replicates"],
         str(E15["founder_sources"][0]["replicates"]))
+    # the manuscript quotes one cell of that grid, the one Experiment 3 reports in the text:
+    # a quarter of parents never grown, low supply, the additive marker model
     for r in E15["classes"]:
-        if r["founders"] != "elite":
+        if (r["founders"] != "elite" or r["untested_frac"] != 0.25 or r["trait"] != 2
+                or r["model"] != "A"):
             continue
         put(f"e3_elite_low_a_{r['class']}", r["acc_bv"]["mean"], ci(r["acc_bv"]))
         put(f"e3_elite_low_a_{r['class']}_mean", r["acc_bv"]["mean"], f3(r["acc_bv"]["mean"]))
     for r in E15["differences"]:
+        if r["untested_frac"] != 0.25 or r["trait"] != 2 or r["model"] != "A":
+            continue
         put(f"e3_rel_diff_{r['class']}", r["difference"]["mean"], ci(r["difference"]))
         put(f"e3_rel_diff_{r['class']}_mean", r["difference"]["mean"], f3(r["difference"]["mean"]))
 
@@ -496,7 +523,11 @@ put("e1_mcse_b", max(abs(r["gain_over_late_image_se"]) for r in E1["part_b_fligh
                     if r.get("gain_over_late_image_se") is not None), None)
 N["e1_mcse_b"]["text"] = f"{N['e1_mcse_b']['value']:.3f}"
 
+# Experiments 2 and 3 run on two founder sources, so the precision the design table prints is the
+# largest Monte Carlo standard error over the cells of both.
 _e3 = [mcse_mean(r["acc_bv"]) for r in E3["accuracy_by_class"]]
+if rel.exists():
+    _e3 += [mcse_mean(r["acc_bv"]) for r in E15["classes"]]
 put("e3_mcse", max(x for x in _e3 if x is not None), None)
 N["e3_mcse"]["text"] = f"{N['e3_mcse']['value']:.3f}"
 _dropped = [v["me_implied_replicates_dropped"] for var in E3["equation8"]["variants"]

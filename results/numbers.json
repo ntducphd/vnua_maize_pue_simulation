@@ -323,9 +323,25 @@
     "text": "0.053",
     "value": 0.0533
   },
+  "e1_re_levels": {
+    "text": "0, 0.3 and 0.6",
+    "value": 3
+  },
+  "e1_re_mid": {
+    "text": "0.6",
+    "value": 0.6
+  },
   "e1_rg_ceiling": {
     "text": "0.30",
     "value": 0.3
+  },
+  "e1_rg_levels": {
+    "text": "0, 0.3, 0.5 and 0.7",
+    "value": 4
+  },
+  "e1_rg_mid": {
+    "text": "0.5",
+    "value": 0.5
   },
   "e1_rg_rate": {
     "text": "0.60",
@@ -695,7 +711,7 @@
     "value": 42.7
   },
   "e3_elite_low_a_T0": {
-    "text": "0.379 (0.234 to 0.517)",
+    "text": "0.379 (0.230 to 0.520)",
     "value": 0.3791
   },
   "e3_elite_low_a_T0_mean": {
@@ -703,7 +719,7 @@
     "value": 0.3791
   },
   "e3_elite_low_a_T1": {
-    "text": "0.455 (0.395 to 0.510)",
+    "text": "0.455 (0.393 to 0.513)",
     "value": 0.4545
   },
   "e3_elite_low_a_T1_mean": {
@@ -711,7 +727,7 @@
     "value": 0.4545
   },
   "e3_elite_low_a_T2": {
-    "text": "0.563 (0.487 to 0.634)",
+    "text": "0.563 (0.488 to 0.635)",
     "value": 0.5629
   },
   "e3_elite_low_a_T2_mean": {
@@ -1149,7 +1165,7 @@
     "value": 0.1346
   },
   "e3_rel_diff_T0": {
-    "text": "0.326 (0.133 to 0.524)",
+    "text": "0.326 (0.130 to 0.520)",
     "value": 0.3258
   },
   "e3_rel_diff_T0_mean": {
@@ -1157,7 +1173,7 @@
     "value": 0.3258
   },
   "e3_rel_diff_T1": {
-    "text": "0.022 (−0.051 to 0.095)",
+    "text": "0.022 (−0.051 to 0.097)",
     "value": 0.022
   },
   "e3_rel_diff_T1_mean": {
@@ -1165,7 +1181,7 @@
     "value": 0.022
   },
   "e3_rel_diff_T2": {
-    "text": "0.101 (−0.005 to 0.209)",
+    "text": "0.101 (−0.007 to 0.208)",
     "value": 0.101
   },
   "e3_rel_diff_T2_mean": {

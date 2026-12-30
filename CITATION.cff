@@ -1,8 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article."
 title: "Shared parents and the number of plots set what a 150-cross maize trial resolves: code and results"
-# The author list below is the one the manuscript carries. Add the co-authors, in their order,
-# before the first push.
 authors:
   - family-names: Nguyen
     given-names: Trung Duc
