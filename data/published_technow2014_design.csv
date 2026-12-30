@@ -1,0 +1,12 @@
+parameter,value,where
+dent_lines,123,Materials and methods
+flint_lines,86,Materials and methods
+crosses,1254,Materials and methods
+dent_parents_in_training,90,Table 2
+flint_parents_in_training,53,Table 2
+variance_dent_gca,32.79,Table 1
+variance_flint_gca,28.12,Table 1
+variance_sca,8.44,Table 1
+variance_residual,179.00,Table 1
+sca_percent_of_genetic,12.17,Table 1
+heritability_entry_mean,0.87,Table 1

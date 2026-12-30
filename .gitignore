@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out_full/
+.Rhistory
+.RData
+Thumbs.db
+desktop.ini

@@ -1,0 +1,27 @@
+source,item,value,fmt,note
+zystro2021,parents,40,int,inbred sweet corn parents
+zystro2021,hybrids,100,int,hybrids evaluated
+zystro2021,markers,4137,int,SNP markers after filtering
+zystro2021,cv_lo,0.29,f2,five-fold cross-validation accuracy across traits (GBLUP-A)
+zystro2021,cv_hi,0.82,f2,five-fold cross-validation accuracy across traits (GBLUP-A)
+zystro2021,val_gca_lo,0.36,f2,validation against independent trials  GCA model
+zystro2021,val_gca_hi,0.92,f2,validation against independent trials  GCA model
+zystro2021,val_gblup_lo,0.34,f2,validation against independent trials  GBLUP-A
+zystro2021,val_gblup_hi,0.94,f2,validation against independent trials  GBLUP-A
+schrag2009,hybrids,400,int,dent by flint single crosses
+schrag2009,parents,79,int,inbred parents of those crosses
+schrag2009,factorials,9,int,factorial mating designs combined
+washburn2024,hybrids,1107,int,hybrids imaged and harvested
+washburn2024,markers,304687,int,markers used by the genomic model
+washburn2024,phenomic_lo,0.59,f2,image-based accuracy for untested genotypes
+washburn2024,phenomic_hi,0.62,f2,image-based accuracy for untested genotypes
+washburn2024,genomic,0.24,f2,genomic accuracy for the same genotypes
+santana2026,sensor_r,0.66,f2,best sensor model correlation under random cross-validation
+santana2026,sensor_r2,0.44,f2,best sensor model coefficient of determination
+santana2026,design_r2,0.41,f2,irrigation by year mean alone
+santana2026,design_geno_r2,0.58,f2,irrigation by year mean with the genotype effect
+peixoto2025,inbreds,693,int,inbred lines evaluated
+peixoto2025,hybrids,108,int,hybrids evaluated
+peixoto2025,inbred_lo,0.36,f2,inbred accuracy for leaf nitrogen at flowering
+peixoto2025,inbred_hi,0.38,f2,inbred accuracy for leaf nitrogen at flowering
+peixoto2025,hybrid,0.14,f2,hybrid accuracy for leaf nitrogen at grain fill

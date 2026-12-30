@@ -1,0 +1,9 @@
+Python environment of the deposited run (2026-12-30)
+
+Python 3.13.15
+numpy 2.4.4
+scipy 1.17.1
+matplotlib 3.10.9
+
+The figures are drawn with matplotlib's Agg back end at 600 dpi in Arial. Another font changes the
+PNG files byte for byte while leaving every number in them unchanged.

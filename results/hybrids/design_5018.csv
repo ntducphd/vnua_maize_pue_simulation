@@ -1,0 +1,4 @@
+"seed","untested_frac","parents_out_per_pool","n_train_available","n_T2","n_T1","n_T0"
+5018,0.1,3,96,24,29,1
+5018,0.25,8,72,18,56,4
+5018,0.4,12,48,12,71,19

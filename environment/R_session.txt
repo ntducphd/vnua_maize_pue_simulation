@@ -1,0 +1,10 @@
+R session of the deposited run (2026-12-30)
+
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+AlphaSimR 3.0.2
+rrBLUP 4.6.3
+jsonlite 2.0.0
+
+Every R stage runs --vanilla on one core (nThreads = 1 inside the engine), so no user profile and
+no parallel back end take part in a result.
