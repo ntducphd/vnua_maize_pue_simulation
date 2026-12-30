@@ -694,6 +694,30 @@
     "text": "43",
     "value": 42.7
   },
+  "e3_elite_low_a_T0": {
+    "text": "0.379 (0.234 to 0.517)",
+    "value": 0.3791
+  },
+  "e3_elite_low_a_T0_mean": {
+    "text": "0.379",
+    "value": 0.3791
+  },
+  "e3_elite_low_a_T1": {
+    "text": "0.455 (0.395 to 0.510)",
+    "value": 0.4545
+  },
+  "e3_elite_low_a_T1_mean": {
+    "text": "0.455",
+    "value": 0.4545
+  },
+  "e3_elite_low_a_T2": {
+    "text": "0.563 (0.487 to 0.634)",
+    "value": 0.5629
+  },
+  "e3_elite_low_a_T2_mean": {
+    "text": "0.563",
+    "value": 0.5629
+  },
   "e3_eq8_hybrids_below_one": {
     "text": "21",
     "value": 21
@@ -1092,6 +1116,14 @@
     "text": "158.3",
     "value": 158.3
   },
+  "e3_me_pool_coalescent": {
+    "text": "158.3",
+    "value": 158.3
+  },
+  "e3_me_pool_elite": {
+    "text": "13.2",
+    "value": 13.2
+  },
   "e3_meandd": {
     "text": "0.35",
     "value": 0.35
@@ -1107,6 +1139,50 @@
   "e3_qtl": {
     "text": "60",
     "value": 60
+  },
+  "e3_rel_coalescent": {
+    "text": "0.135 (0.133 to 0.136)",
+    "value": 0.1346
+  },
+  "e3_rel_coalescent_mean": {
+    "text": "0.135",
+    "value": 0.1346
+  },
+  "e3_rel_diff_T0": {
+    "text": "0.326 (0.133 to 0.524)",
+    "value": 0.3258
+  },
+  "e3_rel_diff_T0_mean": {
+    "text": "0.326",
+    "value": 0.3258
+  },
+  "e3_rel_diff_T1": {
+    "text": "0.022 (−0.051 to 0.095)",
+    "value": 0.022
+  },
+  "e3_rel_diff_T1_mean": {
+    "text": "0.022",
+    "value": 0.022
+  },
+  "e3_rel_diff_T2": {
+    "text": "0.101 (−0.005 to 0.209)",
+    "value": 0.101
+  },
+  "e3_rel_diff_T2_mean": {
+    "text": "0.101",
+    "value": 0.101
+  },
+  "e3_rel_elite": {
+    "text": "0.216 (0.213 to 0.219)",
+    "value": 0.2161
+  },
+  "e3_rel_elite_mean": {
+    "text": "0.216",
+    "value": 0.2161
+  },
+  "e3_rel_reps": {
+    "text": "30",
+    "value": 30
   },
   "e3_reps": {
     "text": "30",
@@ -1847,6 +1923,10 @@
     "text": "10",
     "value": 10
   },
+  "e6_ancestors": {
+    "text": "12",
+    "value": 12
+  },
   "e6_coalescent_T0_150": {
     "text": "0.167 (0.071 to 0.261)",
     "value": 0.1674
@@ -1854,6 +1934,10 @@
   "e6_coalescent_T0_150_diff": {
     "text": "−0.583",
     "value": -0.5826
+  },
+  "e6_coalescent_T0_150_gap": {
+    "text": "0.583",
+    "value": 0.5826
   },
   "e6_coalescent_T0_150_mean": {
     "text": "0.167",
@@ -1867,6 +1951,10 @@
     "text": "−0.633",
     "value": -0.6332
   },
+  "e6_coalescent_T0_450_gap": {
+    "text": "0.633",
+    "value": 0.6332
+  },
   "e6_coalescent_T0_450_mean": {
     "text": "0.147",
     "value": 0.1468
@@ -1878,6 +1966,10 @@
   "e6_coalescent_T1_150_diff": {
     "text": "−0.305",
     "value": -0.3052
+  },
+  "e6_coalescent_T1_150_gap": {
+    "text": "0.305",
+    "value": 0.3052
   },
   "e6_coalescent_T1_150_mean": {
     "text": "0.515",
@@ -1891,6 +1983,10 @@
     "text": "−0.238",
     "value": -0.2385
   },
+  "e6_coalescent_T1_450_gap": {
+    "text": "0.238",
+    "value": 0.2385
+  },
   "e6_coalescent_T1_450_mean": {
     "text": "0.622",
     "value": 0.6215
@@ -1903,6 +1999,10 @@
     "text": "−0.148",
     "value": -0.1482
   },
+  "e6_coalescent_T2_150_gap": {
+    "text": "0.148",
+    "value": 0.1482
+  },
   "e6_coalescent_T2_150_mean": {
     "text": "0.722",
     "value": 0.7218
@@ -1914,6 +2014,10 @@
   "e6_coalescent_T2_450_diff": {
     "text": "−0.055",
     "value": -0.0547
+  },
+  "e6_coalescent_T2_450_gap": {
+    "text": "0.055",
+    "value": 0.0547
   },
   "e6_coalescent_T2_450_mean": {
     "text": "0.865",
@@ -1942,6 +2046,10 @@
     "text": "−0.239",
     "value": -0.2391
   },
+  "e6_elite_T0_150_gap": {
+    "text": "0.239",
+    "value": 0.2391
+  },
   "e6_elite_T0_150_mean": {
     "text": "0.511",
     "value": 0.5109
@@ -1953,6 +2061,10 @@
   "e6_elite_T0_450_diff": {
     "text": "−0.218",
     "value": -0.2182
+  },
+  "e6_elite_T0_450_gap": {
+    "text": "0.218",
+    "value": 0.2182
   },
   "e6_elite_T0_450_mean": {
     "text": "0.562",
@@ -1966,6 +2078,10 @@
     "text": "−0.192",
     "value": -0.1921
   },
+  "e6_elite_T1_150_gap": {
+    "text": "0.192",
+    "value": 0.1921
+  },
   "e6_elite_T1_150_mean": {
     "text": "0.628",
     "value": 0.6279
@@ -1977,6 +2093,10 @@
   "e6_elite_T1_450_diff": {
     "text": "−0.122",
     "value": -0.122
+  },
+  "e6_elite_T1_450_gap": {
+    "text": "0.122",
+    "value": 0.122
   },
   "e6_elite_T1_450_mean": {
     "text": "0.738",
@@ -1990,6 +2110,10 @@
     "text": "−0.111",
     "value": -0.111
   },
+  "e6_elite_T2_150_gap": {
+    "text": "0.111",
+    "value": 0.111
+  },
   "e6_elite_T2_150_mean": {
     "text": "0.759",
     "value": 0.759
@@ -2001,6 +2125,10 @@
   "e6_elite_T2_450_diff": {
     "text": "−0.051",
     "value": -0.0514
+  },
+  "e6_elite_T2_450_gap": {
+    "text": "0.051",
+    "value": 0.0514
   },
   "e6_elite_T2_450_mean": {
     "text": "0.869",

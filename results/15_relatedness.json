@@ -1,0 +1,159 @@
+{
+ "stage": "15_relatedness",
+ "seed": 20261230,
+ "founder_sources": [
+  {
+   "founders": "coalescent",
+   "replicates": 30,
+   "relatedness": {
+    "mean": 0.1346,
+    "lo": 0.133,
+    "hi": 0.1363,
+    "sd": 0.0068,
+    "n": 60
+   },
+   "me_pool": 158.3,
+   "me_hybrids": 71.4
+  },
+  {
+   "founders": "elite",
+   "replicates": 30,
+   "relatedness": {
+    "mean": 0.2161,
+    "lo": 0.2133,
+    "hi": 0.2187,
+    "sd": 0.0105,
+    "n": 60
+   },
+   "me_pool": 13.2,
+   "me_hybrids": 52.4
+  }
+ ],
+ "classes": [
+  {
+   "founders": "coalescent",
+   "class": "T2",
+   "trait": 2,
+   "model": "A",
+   "untested_frac": 0.25,
+   "acc_bv": {
+    "mean": 0.4619,
+    "lo": 0.3772,
+    "hi": 0.5449,
+    "sd": 0.2413,
+    "n": 30
+   },
+   "n_test_mean": 16.1
+  },
+  {
+   "founders": "coalescent",
+   "class": "T1",
+   "trait": 2,
+   "model": "A",
+   "untested_frac": 0.25,
+   "acc_bv": {
+    "mean": 0.4325,
+    "lo": 0.385,
+    "hi": 0.4768,
+    "sd": 0.1303,
+    "n": 30
+   },
+   "n_test_mean": 59.6
+  },
+  {
+   "founders": "coalescent",
+   "class": "T0",
+   "trait": 2,
+   "model": "A",
+   "untested_frac": 0.25,
+   "acc_bv": {
+    "mean": 0.0533,
+    "lo": -0.0767,
+    "hi": 0.1849,
+    "sd": 0.3676,
+    "n": 29
+   },
+   "n_test_mean": 9.8
+  },
+  {
+   "founders": "elite",
+   "class": "T2",
+   "trait": 2,
+   "model": "A",
+   "untested_frac": 0.25,
+   "acc_bv": {
+    "mean": 0.5629,
+    "lo": 0.4875,
+    "hi": 0.6345,
+    "sd": 0.2112,
+    "n": 30
+   },
+   "n_test_mean": 16.1
+  },
+  {
+   "founders": "elite",
+   "class": "T1",
+   "trait": 2,
+   "model": "A",
+   "untested_frac": 0.25,
+   "acc_bv": {
+    "mean": 0.4545,
+    "lo": 0.3949,
+    "hi": 0.5105,
+    "sd": 0.17,
+    "n": 30
+   },
+   "n_test_mean": 59.6
+  },
+  {
+   "founders": "elite",
+   "class": "T0",
+   "trait": 2,
+   "model": "A",
+   "untested_frac": 0.25,
+   "acc_bv": {
+    "mean": 0.3791,
+    "lo": 0.2342,
+    "hi": 0.5171,
+    "sd": 0.4103,
+    "n": 29
+   },
+   "n_test_mean": 9.8
+  }
+ ],
+ "differences": [
+  {
+   "class": "T2",
+   "contrast": "elite - coalescent",
+   "difference": {
+    "mean": 0.101,
+    "lo": -0.0054,
+    "hi": 0.2088,
+    "sd": 0.3098,
+    "n": 30
+   }
+  },
+  {
+   "class": "T1",
+   "contrast": "elite - coalescent",
+   "difference": {
+    "mean": 0.022,
+    "lo": -0.0505,
+    "hi": 0.0954,
+    "sd": 0.2096,
+    "n": 30
+   }
+  },
+  {
+   "class": "T0",
+   "contrast": "elite - coalescent",
+   "difference": {
+    "mean": 0.3258,
+    "lo": 0.1332,
+    "hi": 0.5243,
+    "sd": 0.546,
+    "n": 29
+   }
+  }
+ ]
+}

@@ -21,6 +21,7 @@ PATTERNS = [
     "results/*.json",
     "results/*.csv",
     "results/hybrids/*.csv",
+    "results/hybrids_elite/*.csv",
     "results/gain/*.csv",
     "results/technow/*.csv",
     "figures/*.png",

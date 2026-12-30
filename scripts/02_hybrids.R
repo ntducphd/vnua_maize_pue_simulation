@@ -18,6 +18,7 @@ get_arg <- function(flag, default = NULL) {
 seed <- as.integer(get_arg("--seed", "5001"))
 outdir <- get_arg("--out", file.path(here, "..", "results/hybrids"))
 which_config <- get_arg("--config", "default")
+founders_from <- get_arg("--founders", "coalescent")
 
 source(file.path(here, "..", "sim", "hybrids.R"))
 
@@ -35,6 +36,23 @@ if (file.exists(csv) && is.na(match("--force", args))) {
 t0 <- Sys.time()
 fo <- make_founders(seed, cfg)
 SP <- fo$SP
+# The relatedness of the parents within a pool is the one quantity the coalescent fixes and a real
+# pool does not. With --founders elite the parents are doubled haploids of a few ancestors, exactly
+# as the validation run against the published programme builds them, so the same design can be read
+# at two levels of relatedness. The coalescent path draws no extra random number, so every replicate
+# already deposited reproduces unchanged.
+nAncestors <- 12L
+if (founders_from == "elite") {
+  set.seed(seed + 77L)
+  base <- fo$parents
+  pool_dh <- function(p) {
+    anc <- p[seq_len(min(nAncestors, length(p)))]
+    f1 <- randCross(anc, nCrosses = cfg$nPool, nProgeny = 1, simParam = SP)
+    makeDH(f1, simParam = SP)
+  }
+  fo$parents <- c(pool_dh(base[seq_len(cfg$nPool)]),
+                  pool_dh(base[cfg$nPool + seq_len(cfg$nPool)]))
+}
 t_founders <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 
 plan <- cross_plan(cfg, seed + 1)
@@ -55,6 +73,15 @@ Mpar <- pullSnpGeno(fo$parents, simParam = SP)
 me <- c(hybrids = effective_segments(A),
         pool_a = effective_segments(vanraden(Mpar[pool_a, , drop = FALSE])),
         pool_b = effective_segments(vanraden(Mpar[pool_b, , drop = FALSE])))
+# Relatedness is read off the matrix of all parents, both pools together, which is the scale the
+# validation run against the published programme reports: a pool built from few ancestors sits above
+# the average of the whole set, one drawn straight from the coalescent sits near it.
+Gpar <- vanraden(Mpar)
+rel_of <- function(idx) {
+  g <- Gpar[idx, idx, drop = FALSE]
+  mean(g[upper.tri(g)])
+}
+relatedness <- c(pool_a = rel_of(pool_a), pool_b = rel_of(pool_b))
 map_morgan <- sum(sapply(SP$genMap, max))
 
 truth <- gv(hyb)
@@ -128,12 +155,15 @@ write.csv(data.frame(
   var_gv_full = var(truth[, 1]), var_gv_low = var(truth[, 2]),
   var_bv_full = var(bvh[, 1]), var_bv_low = var(bvh[, 2]),
   cor_gv_levels = cor(truth[, 1], truth[, 2]),
+  founders = founders_from,
+  relatedness_pool_a = relatedness[["pool_a"]], relatedness_pool_b = relatedness[["pool_b"]],
   seconds_founders = t_founders,
   seconds_total = as.numeric(difftime(Sys.time(), t0, units = "secs")),
   alphasimr = as.character(packageVersion("AlphaSimR")), r_version = paste0(R.version$major, ".", R.version$minor),
   stringsAsFactors = FALSE
 ), file.path(outdir, sprintf("genome_%d.csv", seed)), row.names = FALSE)
 
-cat(sprintf("seed %d: %d rows, Me pools %.0f, Me hybrids %.0f, map %.1f M, h2 %.2f/%.2f, %.0f s\n",
-            seed, nrow(acc), mean(me[c("pool_a", "pool_b")]), me[["hybrids"]], map_morgan,
-            h2_realised[1], h2_realised[2], as.numeric(difftime(Sys.time(), t0, units = "secs"))))
+cat(sprintf("seed %d (%s): %d rows, Me pools %.0f, Me hybrids %.0f, relatedness %.3f, h2 %.2f/%.2f, %.0f s\n",
+            seed, founders_from, nrow(acc), mean(me[c("pool_a", "pool_b")]), me[["hybrids"]],
+            mean(relatedness), h2_realised[1], h2_realised[2],
+            as.numeric(difftime(Sys.time(), t0, units = "secs"))))

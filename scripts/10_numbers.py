@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "sim"))
 import core  # noqa: E402
 
 RES = ROOT / "results"
+SCR = ROOT / "scripts"
 N: dict[str, dict] = {}
 
 
@@ -395,6 +396,41 @@ if gain.exists():
     put("e5_c10_intensity_only", E5["per_cycle"][-1]["intensity"],
         f2(E5["per_cycle"][-1]["intensity"]))
 
+# ------------------------------------------------ how alike the lines of a pool are
+# The number of ancestors behind an elite pool is set in two stages and must be the same in both,
+# because the manuscript reports one contrast across Experiments 2, 3 and the validation run.
+def _ancestors(path: Path, pattern: str) -> int:
+    m = re.search(pattern, path.read_text(encoding="utf-8"))
+    if not m:
+        raise SystemExit(f"the number of ancestors is not in {path.name}")
+    return int(m.group(1))
+
+
+_anc = {_ancestors(SCR / "02_hybrids.R", r"\nnAncestors <- (\d+)L"),
+        _ancestors(SCR / "12_technow.R", r"cfg\$nAncestors <- (\d+)L")}
+if len(_anc) != 1:
+    raise SystemExit(f"the two stages use different numbers of ancestors: {sorted(_anc)}")
+put("e6_ancestors", _anc.pop())
+
+rel = RES / "15_relatedness.json"
+if rel.exists():
+    E15 = json.loads(rel.read_text(encoding="utf-8"))
+    for r in E15["founder_sources"]:
+        tag = r["founders"]
+        put(f"e3_rel_{tag}", r["relatedness"]["mean"], ci(r["relatedness"]))
+        put(f"e3_rel_{tag}_mean", r["relatedness"]["mean"], f3(r["relatedness"]["mean"]))
+        put(f"e3_me_pool_{tag}", r["me_pool"], f"{r['me_pool']:.1f}")
+    put("e3_rel_reps", E15["founder_sources"][0]["replicates"],
+        str(E15["founder_sources"][0]["replicates"]))
+    for r in E15["classes"]:
+        if r["founders"] != "elite":
+            continue
+        put(f"e3_elite_low_a_{r['class']}", r["acc_bv"]["mean"], ci(r["acc_bv"]))
+        put(f"e3_elite_low_a_{r['class']}_mean", r["acc_bv"]["mean"], f3(r["acc_bv"]["mean"]))
+    for r in E15["differences"]:
+        put(f"e3_rel_diff_{r['class']}", r["difference"]["mean"], ci(r["difference"]))
+        put(f"e3_rel_diff_{r['class']}_mean", r["difference"]["mean"], f3(r["difference"]["mean"]))
+
 # ------------------------------------------------ validation against a published programme
 tech = RES / "13_technow.json"
 if tech.exists():
@@ -431,6 +467,8 @@ if tech.exists():
                 put(f"e6_{tag}_{cls}_{nt}_mean", q["accuracy_simulated"]["mean"],
                     f3(q["accuracy_simulated"]["mean"]))
                 put(f"e6_{tag}_{cls}_{nt}_diff", q["difference"], f3(q["difference"]))
+                # the shortfall as a magnitude, for a sentence that already carries the direction
+                put(f"e6_{tag}_{cls}_{nt}_gap", abs(q["difference"]), f3(abs(q["difference"])))
 
 # ------------------------------------------------ Monte Carlo uncertainty of the estimates
 # The precision of a simulated estimate is set by the number of replicates, and the reporting

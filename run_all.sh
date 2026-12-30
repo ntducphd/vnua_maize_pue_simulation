@@ -5,7 +5,7 @@
 #                           numbers.json, and checks the result against checksums/outputs.sha256.
 #                           About one minute.
 #   sh run_all.sh --full    runs every simulation again from its seed, which takes about
-#                           1.5 hours on one core, and compares the new replicates with the
+#                           1.7 hours on one core, and compares the new replicates with the
 #                           deposited ones. The two Python experiments are written in place;
 #                           the three R loops write into results_full/ and nothing is overwritten.
 #
@@ -26,6 +26,8 @@ if [ "${1:-}" = "--full" ]; then
   "$PYTHON" scripts/04_power.py
   say "Experiments 2 and 3, 30 replicates, about 9 min"
   OUT=results_full/hybrids sh scripts/run_hybrids.sh 5001 5030
+  say "Experiments 2 and 3 on a pool of related lines, 30 replicates, about 9 min"
+  OUT=results_full/hybrids_elite FOUNDERS=elite sh scripts/run_hybrids.sh 5001 5030
   say "Experiment 5, 20 replicates, about 30 min"
   OUT=results_full/gain sh scripts/run_gain.sh 7001 7020
   say "The validation run, 12 replicates, about 30 min"
@@ -36,6 +38,8 @@ fi
 
 say "Pooling Experiments 2 and 3"
 "$PYTHON" scripts/03_accuracy.py
+say "The two founder sources of Experiments 2 and 3 against each other"
+"$PYTHON" scripts/15_relatedness.py
 say "Pooling Experiment 5"
 "$PYTHON" scripts/06_gain_summary.py
 say "Pooling the validation run against the published table"

@@ -60,8 +60,20 @@ One row per holdout design: how many parents of each pool were left out
 The genome and the parameters the replicate realised, one row: the number of parents and crosses,
 the distinct females and males, the three segment counts, the map length in Morgans, the number of
 segregating sites and of QTL per chromosome, the realised plot heritabilities and their narrow-sense
-parts, the genetic variances, the correlation between the two trait levels, the seconds the founders
+parts, the genetic variances, the correlation between the two trait levels, the founder source
+(`coalescent` or `elite`), the mean relatedness within each pool, the seconds the founders
 and the whole replicate took, and the versions of AlphaSimR and R.
+
+### `hybrids_elite/` (Experiments 2 and 3 on a pool of related lines, 30 seeds)
+The same three files under the same seeds, with the lines of each pool descended as doubled
+haploids from twelve ancestors instead of taken from the coalescent simulation. The two folders
+are compared in `15_relatedness.json`.
+
+### `15_relatedness.json`
+The two founder sources against each other: the mean relatedness within a pool and the number of
+independent segments within a pool for each source, the accuracy for the breeding value at low
+supply under the additive model by class of tested parent, and the difference between the two
+sources taken within a replicate. Supplementary Table S9 is written from this file.
 
 ### `gain/gain_<seed>.csv` (Experiment 5, 20 seeds)
 One row per cycle: the aggregate level before and after selection, the plot heritability of the

@@ -24,7 +24,10 @@ The stages can also be run one at a time, in this order:
 ```sh
 python scripts/01_indirect.py                 # Experiment 1, about 10 s
 sh     scripts/run_hybrids.sh 5001 5030       # Experiments 2 and 3, about 17 s a replicate
+FOUNDERS=elite OUT=results/hybrids_elite \
+  sh   scripts/run_hybrids.sh 5001 5030       # the same on a pool of related lines
 python scripts/03_accuracy.py                 # pools them
+python scripts/15_relatedness.py              # the two founder sources against each other
 python scripts/04_power.py                    # Experiment 4, about 9 min
 sh     scripts/run_gain.sh 7001 7020          # Experiment 5, about 88 s a replicate
 python scripts/06_gain_summary.py             # pools them
@@ -60,6 +63,7 @@ core, so no user profile and no parallel back end takes part in a result.
 | `scripts/01_indirect.py` | an image trait measured on the same plots as yield, and a flight campaign | §2.2, §3.1, §3.2, Figure 1 |
 | `scripts/02_hybrids.R` | one replicate of the holdout designs and the three models | §2.3, §3.3, Figure 2 |
 | `scripts/03_accuracy.py` | pools the replicates into accuracy by class, the model contrasts and the Eq. (4) ratios | §2.3, §3.3 |
+| `scripts/15_relatedness.py` | pools the two founder sources of Experiments 2 and 3 and takes the paired difference | §2.3, §3.3, Table S9 |
 | `scripts/04_power.py` | the size and power of Williams's test and of the two-way jackknife over parents | §2.4, §3.4, Figure 3 |
 | `scripts/05_gain.R` | one replicate of ten cycles of selection | §2.5, §3.5 |
 | `scripts/06_gain_summary.py` | pools the cycles against the gain Eq. (6) predicts | §2.5, §3.5, Figure 4 |
