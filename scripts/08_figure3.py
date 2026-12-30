@@ -1,4 +1,4 @@
-"""Figure 2. Predicting a hybrid through its parents."""
+"""Figure 3. Predicting a hybrid through its parents."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,7 @@ import figstyle as fs  # noqa: E402
 
 fs.setup()
 D = json.loads((ROOT / "results" / "03_accuracy.json").read_text(encoding="utf-8"))
-OUT = ROOT / "figures" / "Figure2_hybrids.png"
+OUT = ROOT / "figures" / "Figure3_hybrids.png"
 TRAIT = 2
 CLASSES = ["T2", "T1", "T0"]
 COLOUR = {"GCA": fs.GREEN, "A": fs.BLUE, "AD": fs.BLUE}

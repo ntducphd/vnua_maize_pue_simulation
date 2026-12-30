@@ -1,4 +1,4 @@
-"""Figure 3. What a trial of hybrids that share parents can resolve."""
+"""Figure 4. What a trial of hybrids that share parents can resolve."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ fs.setup()
 D = json.loads((ROOT / "results" / "04_power.json").read_text(encoding="utf-8"))
 ROWS = D["rows"]
 BLOCK = D["parent_block_test"]
-OUT = ROOT / "figures" / "Figure3_power.png"
+OUT = ROOT / "figures" / "Figure4_power.png"
 
 fig, axes = fs.grid(1, 3, 70.0)
 fig.subplots_adjust(left=0.068, right=0.995, top=0.755, bottom=0.145, wspace=0.34)

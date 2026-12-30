@@ -16,7 +16,7 @@ Everything runs on one core. `run_all.sh` has two paths.
 
 | Command | What it does | Time |
 |---|---|---|
-| `sh run_all.sh` | Pools the deposited replicates, redraws the four figures, rebuilds `results/numbers.json`, and checks every file against `checksums/outputs.sha256` | about 1 minute |
+| `sh run_all.sh` | Pools the deposited replicates, redraws the five figures, rebuilds `results/numbers.json`, and checks every file against `checksums/outputs.sha256` | about 1 minute |
 | `sh run_all.sh --full` | Runs every experiment again from its seed and compares the new replicates with the deposited ones | about 1.5 hours |
 
 The stages can also be run one at a time, in this order:
@@ -31,7 +31,8 @@ python scripts/06_gain_summary.py             # pools them
 sh     scripts/run_technow.sh 9001 9012       # the validation run, about 152 s a replicate
 python scripts/13_technow_summary.py          # pools it against the published table
 python scripts/10_numbers.py                  # the numbers the manuscript prints
-python scripts/07_figure1.py                  # and 08, 09, 11 for Figures 2, 3 and 4
+python scripts/14_figure1.py                  # Figure 1, the design
+python scripts/07_figure2.py                  # and 08, 09, 11 for Figures 3, 4 and 5
 ```
 
 A replicate whose file already exists is skipped, so a loop can be stopped and resumed. Set `OUT`
@@ -65,12 +66,13 @@ core, so no user profile and no parallel back end takes part in a result.
 | `scripts/12_technow.R` | one replicate of the published design, two founder sources | §2.6, §3.6 |
 | `scripts/13_technow_summary.py` | pools it against the published accuracies | §2.6, §3.6 |
 | `scripts/10_numbers.py` | writes every number the manuscript prints to `results/numbers.json` | the whole article |
-| `scripts/07_figure1.py`, `08`, `09`, `11` | Figures 1 to 4 | the four figures |
+| `scripts/14_figure1.py` | Figure 1, the design of the five experiments | §2, Figure 1 |
+| `scripts/07_figure2.py`, `08`, `09`, `11` | Figures 2 to 5 | the four result figures |
 | `scripts/checksums.py` | writes or checks `checksums/outputs.sha256` | reproducibility check |
 | `scripts/compare_rerun.py` | compares a fresh run of the R loops with the deposited replicates | reproducibility check |
 | `data/` | the two tables transcribed from Technow et al. (2014) and the values quoted from five published studies | §2.6, Discussion |
 | `results/` | what the stages write, per replicate and pooled; `numbers.json` is what the manuscript reads | all sections |
-| `figures/` | the four figures, PDF and PNG at 600 dpi | Figures 1 to 4 |
+| `figures/` | the five figures, PDF and PNG at 600 dpi | Figures 1 to 5 |
 | `environment/` | the R session and the Python versions of the deposited run | §2.8 |
 
 `DATA_DICTIONARY.md` describes every column of every file.

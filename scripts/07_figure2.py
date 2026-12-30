@@ -1,4 +1,4 @@
-"""Figure 1. An image as an indirect measurement of yield."""
+"""Figure 2. An image as an indirect measurement of yield."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ fs.setup()
 D = json.loads((ROOT / "results" / "01_indirect.json").read_text(encoding="utf-8"))
 A = D["part_a_shared_error"]["rows"]
 B = D["part_b_flights"]["rows"]
-OUT = ROOT / "figures" / "Figure1_indirect.png"
+OUT = ROOT / "figures" / "Figure2_indirect.png"
 
 fig, axes = fs.grid(1, 3, 70.0)
 fig.subplots_adjust(left=0.068, right=0.995, top=0.755, bottom=0.145, wspace=0.33)

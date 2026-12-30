@@ -42,11 +42,12 @@ say "Pooling the validation run against the published table"
 "$PYTHON" scripts/13_technow_summary.py
 say "The numbers the manuscript prints"
 "$PYTHON" scripts/10_numbers.py
-say "Figures 1 to 4"
-"$PYTHON" scripts/07_figure1.py
-"$PYTHON" scripts/08_figure2.py
-"$PYTHON" scripts/09_figure3.py
-"$PYTHON" scripts/11_figure4.py
+say "Figures 1 to 5"
+"$PYTHON" scripts/14_figure1.py
+"$PYTHON" scripts/07_figure2.py
+"$PYTHON" scripts/08_figure3.py
+"$PYTHON" scripts/09_figure4.py
+"$PYTHON" scripts/11_figure5.py
 say "Checksums"
 "$PYTHON" scripts/checksums.py
 

@@ -94,8 +94,9 @@ setting.
 
 ## `figures/`
 
-Four figures, each as PDF and as PNG at 600 dpi. `Figure1_indirect` is the image as an indirect
-measurement of yield, `Figure2_hybrids` is predicting a hybrid through its parents,
-`Figure3_power` is what a trial of hybrids that share parents can resolve, and `Figure4_gain` is
+Five figures, each as PDF and as PNG at 600 dpi. `Figure1_design` is the design of the five
+experiments, which is drawn from `numbers.json` alone; `Figure2_indirect` is the image as an
+indirect measurement of yield, `Figure3_hybrids` is predicting a hybrid through its parents,
+`Figure4_power` is what a trial of hybrids that share parents can resolve, and `Figure5_gain` is
 ten cycles of selection against the gain the breeder's equation predicts.
 The figures are drawn from the pooled files only, so redrawing them cannot change a number.

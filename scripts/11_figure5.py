@@ -1,4 +1,4 @@
-"""Figure 4. Ten cycles of selection against the gain the breeder's equation predicts."""
+"""Figure 5. Ten cycles of selection against the gain the breeder's equation predicts."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,7 @@ import figstyle as fs  # noqa: E402
 fs.setup()
 D = json.loads((ROOT / "results" / "06_gain.json").read_text(encoding="utf-8"))
 C = D["per_cycle"]
-OUT = ROOT / "figures" / "Figure4_gain.png"
+OUT = ROOT / "figures" / "Figure5_gain.png"
 x = [r["cycle"] for r in C]
 
 fig, axes = fs.grid(1, 3, 62.0)
